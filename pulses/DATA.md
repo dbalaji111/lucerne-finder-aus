@@ -5,8 +5,9 @@ Status as of 20 Dec 2026. "Have" means the data is downloaded and processed in t
 | Dataset | What it gives | Source and licence | Status | File |
 |---|---|---|---|---|
 | SILO monthly rainfall, 1990–Nov 2026 | Area-mean rain per month for 6 pulse regions | SILO (Qld Govt), CC BY 4.0, AWS open data | **Have** | `data/silo_monthly_rain_by_region.csv` |
-| SILO daily temperature, 2000–2026 | Monthly frost days (min ≤ 0 °C, ≤ 2 °C), heat days (max ≥ 30, ≥ 35 °C), mean max/min | SILO, CC BY 4.0, AWS open data | **In progress** | `data/silo_monthly_temp_by_region.csv` |
+| SILO daily temperature, 2000–2026 | Monthly frost days (min ≤ 0 °C, ≤ 2 °C), heat days (max ≥ 30, ≥ 35 °C), mean max/min | SILO, CC BY 4.0, AWS open data | **Have** | `data/silo_monthly_temp_by_region.csv` |
 | Sentinel-2 L2A, 2026 season | 20 m NDVI and NDRE time series, 12,000 pixels per 6 × 6 km box, 8 boxes (4 lentil, 4 chickpea districts) | Copernicus, free and open, AWS `sentinel-cogs` | **Have** (first look in `outputs/`) | `data/s2/*.npz` (not committed; rebuild with `s2_extract.py`) |
+| Season weather indicators, 1991–2026 | Sowing, in-crop, season and summer-fallow rain; frost days Aug–Sep; heat days Sep–Oct | Derived from SILO | **Have** | `data/season_weather_by_region.csv` |
 | ESA WorldCover 2021 | Cropland class per sampled pixel | ESA, CC BY 4.0, AWS | **Have** (inside each `.npz`) | — |
 | ABARES Australian Crop Report history | Area, yield, production by state and crop since the 1990s | ABARES, CC BY 4.0 | **Blocked**: www.agriculture.gov.au not allowed in this environment | — |
 | ABS crop area by SA2, and SA2/SA4 boundaries | Regional area for calibration; real region outlines to replace the boxes | ABS, CC BY 4.0 | **Blocked**: www.abs.gov.au, api.data.abs.gov.au | — |
@@ -26,5 +27,7 @@ until ABS boundaries can be downloaded; they include some non-crop land.
 ```bash
 python pulses/silo_rain.py 1990 2026 <cache_dir>
 python pulses/silo_temp.py 2000 2026 <cache_dir>
+python pulses/season_weather.py
 python pulses/s2_extract.py
+python pulses/explore_s2.py pulses/outputs
 ```
