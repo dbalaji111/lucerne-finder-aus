@@ -52,21 +52,36 @@ def one(path, var, year):
     return rows
 
 
-def main(y0, y1, cache):
-    os.makedirs(cache, exist_ok=True)
+def year(y, cache):
+    """One year -> pulses/data/silo_temp_years/<y>.csv (skipped if present)."""
+    out = os.path.join(os.path.dirname(OUT), "silo_temp_years", f"{y}.csv")
+    if os.path.exists(out):
+        return
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     parts = {}
-    for y in range(y0, y1 + 1):
-        for var in ("min_temp", "max_temp"):
-            p = os.path.join(cache, f"{y}.{var}.nc")
-            urllib.request.urlretrieve(URL.format(v=var, y=y), p)
-            parts.setdefault(var, []).extend(one(p, var, y))
-            os.remove(p)
-        print(y, "done", flush=True)
-        # write progress so a stopped run keeps its results
-        a = pd.DataFrame(parts["min_temp"]); b = pd.DataFrame(parts["max_temp"])
-        df = a.merge(b, on=["region", "year", "month"], how="outer").sort_values(["region", "year", "month"])
-        df.to_csv(OUT, index=False)
-    print("wrote", OUT)
+    for var in ("min_temp", "max_temp"):
+        p = os.path.join(cache, f"{y}.{var}.nc")
+        urllib.request.urlretrieve(URL.format(v=var, y=y), p)
+        parts[var] = pd.DataFrame(one(p, var, y))
+        os.remove(p)
+    parts["min_temp"].merge(parts["max_temp"], on=["region", "year", "month"]).to_csv(out, index=False)
+    print(y, "done", flush=True)
+
+
+def combine():
+    import glob
+    files = sorted(glob.glob(os.path.join(os.path.dirname(OUT), "silo_temp_years", "*.csv")))
+    df = pd.concat([pd.read_csv(f) for f in files]).sort_values(["region", "year", "month"])
+    df.to_csv(OUT, index=False)
+    print("wrote", OUT, len(df), "rows,", df.year.nunique(), "years")
+
+
+def main(y0, y1, cache, workers=4):
+    from concurrent.futures import ProcessPoolExecutor
+    os.makedirs(cache, exist_ok=True)
+    with ProcessPoolExecutor(workers) as ex:
+        list(ex.map(year, range(y0, y1 + 1), [cache] * (y1 - y0 + 1)))
+    combine()
 
 
 if __name__ == "__main__":

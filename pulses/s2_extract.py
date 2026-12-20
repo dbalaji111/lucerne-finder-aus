@@ -28,7 +28,7 @@ BOXES = {
     "chickpea_nsw_moree": (149.85, -29.47),
     "chickpea_nsw_narrabri": (149.60, -30.30),
     "chickpea_nsw_liverpool_plains": (150.10, -31.15),
-    "chickpea_qld_dalby": (151.25, -27.20),
+    "chickpea_qld_darling_downs": (151.406, -27.219),  # densest WorldCover cropland window; hand-picked boxes were grassland or trees
 }
 
 

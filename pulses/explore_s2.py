@@ -33,7 +33,7 @@ def curves(path):
         if m.any():
             with np.errstate(all="ignore"):
                 out[:, j] = np.nanmedian(ndvi[:, m], axis=1)
-    ok = np.isfinite(out).sum(1) >= 0.6 * len(BINS)
+    ok = np.isfinite(out).sum(1) >= 0.45 * len(BINS)  # winter cloud leaves gaps of up to ~7 weeks
     out = out[ok]
     x = np.arange(len(BINS))
     for i in range(len(out)):  # linear gap fill
@@ -76,5 +76,21 @@ def main(out_dir):
     print("saved to", out_dir)
 
 
+
+def winter_crop_share(out_csv):
+    """Share of cropland pixels with a winter crop: peak NDVI >= 0.5 between June and October."""
+    rows = []
+    jun_oct = (BINS >= np.datetime64("2026-06-01")) & (BINS < np.datetime64("2026-11-01"))
+    for p in sorted(glob.glob(os.path.join(HERE, "data", "s2", "*.npz"))):
+        c = curves(p)
+        peak = c[:, jun_oct].max(1)
+        rows.append({"box": os.path.basename(p)[:-4], "cropland_pixels": len(c),
+                     "winter_crop_share": round(float((peak >= 0.5).mean()), 3),
+                     "median_peak_ndvi": round(float(np.median(peak)), 3)})
+    pd.DataFrame(rows).to_csv(out_csv, index=False)
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "outputs"))
+    print(winter_crop_share(os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "outputs"), "s2_2026_winter_crop_share.csv")).to_string(index=False))
