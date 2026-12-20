@@ -12,6 +12,7 @@ Status as of 20 Dec 2026. "Have" means the data is downloaded and processed in t
 | ABARES Australian Crop Report history | Area, yield, production by state and crop since the 1990s | ABARES, CC BY 4.0 | **Blocked**: www.agriculture.gov.au not allowed in this environment | — |
 | ABS crop area by SA2, and SA2/SA4 boundaries | Regional area for calibration; real region outlines to replace the boxes | ABS, CC BY 4.0 | **Blocked**: www.abs.gov.au, api.data.abs.gov.au | — |
 | ESA WorldCereal 2021 maps | Winter-cereal mask, so non-cereal crops (pulses, canola) can be separated | ESA, CC BY 4.0, Zenodo | **Blocked**: zenodo.org | — |
+| WorldCereal reference data (RDM): ABARES CLUM commodity polygons 2018–2023, ewocval 2021–22 | Crop-type labels (pulse / cereal / canola) for training | IIASA RDM API | **Blocked**: ewoc-rdm-api.iiasa.ac.at. No GitHub copy exists (checked Dec 2026: code search for the collection ids, WorldCereal repos, ewoc_rdm_demo_api, test parquet has only Africa). Run `pulses/fetch_worldcereal_aus.py` on a machine with normal internet | — |
 | Pulse paddock labels | Ground truth to train a pulse classifier | Industry partners, DPIRD, Pulse Australia | **Missing**: no public source found | — |
 | Pulse prices (chickpea, lentil cash) | Target for the price link | ABARES weekly/quarterly, Grain Central, GTA | **Blocked/paid** | — |
 | India monsoon and Canada weather | Overseas demand and competitor supply | ERA5 (AWS open data) is reachable; IMD is not | **Not started** | — |
