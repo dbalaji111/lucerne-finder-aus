@@ -63,6 +63,8 @@ def scenes(tile, start, end, max_cloud=60):
             p = it["properties"]
             if not (start <= p["datetime"][:10] < end) or (p["eo:cloud_cover"] or 0) >= max_cloud:
                 continue
+            if not all(a in it["assets"] for a in ("red", "nir", "rededge1", "scl")):
+                continue  # incomplete item in the archive (seen in 2026)
             d = p["datetime"][:10]
             if d not in out or p["eo:cloud_cover"] < out[d]["properties"]["eo:cloud_cover"]:
                 out[d] = it
