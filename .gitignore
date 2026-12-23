@@ -2,3 +2,4 @@ model/cache/
 model/data/
 pulses/data/s2/
 __pycache__/
+crops/data/

@@ -1,0 +1,20 @@
+box,other winter crop,early-ripening,hay-cut,canola-like,cane-like,no winter crop
+barley_sa_eyre_cummins,0.6674,0.0153,0.0999,0.2134,0.0,0.004
+barley_wa_kellerberrin,0.7607,0.0829,0.0075,0.1322,0.0,0.0167
+canola_nsw_riverina_temora,0.8037,0.0256,0.0148,0.1529,0.0,0.003
+canola_wa_esperance,0.5244,0.1802,0.0,0.2915,0.0,0.0039
+chickpea_nsw_liverpool_plains,0.5206,0.0254,0.0196,0.0003,0.0,0.4342
+chickpea_nsw_moree,0.8089,0.0139,0.0005,0.0,0.0,0.1766
+chickpea_nsw_narrabri,0.3582,0.0348,0.005,0.0218,0.0,0.5802
+chickpea_qld_darling_downs,0.3356,0.0279,0.05,0.0003,0.0,0.5862
+cotton_nsw_wee_waa,0.4864,0.0537,0.0047,0.0,0.0,0.4553
+cotton_qld_emerald,0.4896,0.0473,0.0015,0.0,0.0,0.4616
+lentil_sa_midnorth_blyth,0.697,0.2606,0.0,0.0412,0.0,0.0012
+lentil_sa_yorke_maitland,0.9127,0.0586,0.0076,0.0201,0.0,0.001
+lentil_vic_wimmera_horsham,0.5834,0.2948,0.0423,0.0552,0.0,0.0243
+lentil_vic_wimmera_nhill,0.7877,0.1033,0.0769,0.0305,0.0,0.0016
+lupin_wa_mingenew,0.8589,0.0064,0.0079,0.0097,0.0,0.1171
+rice_nsw_coleambally,0.5549,0.0769,0.0376,0.0008,0.0,0.3298
+rice_nsw_murrami,0.5974,0.0476,0.0582,0.0005,0.0,0.2963
+sugarcane_qld_bundaberg,0.1606,0.0259,0.0014,0.0,0.6954,0.1166
+sugarcane_qld_burdekin,0.1996,0.0008,0.0,0.0,0.7655,0.0341

@@ -1,0 +1,20 @@
+box,cotton-like,sorghum-like,weak summer crop,rice-like,other summer green,cane-like,no summer crop
+barley_sa_eyre_cummins,0.0,0.0,0.0,0.0,0.0364,0.0,0.9636
+barley_wa_kellerberrin,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+canola_nsw_riverina_temora,0.0,0.0135,0.034,0.0,0.0,0.0,0.9525
+canola_wa_esperance,0.0,0.0,0.0,0.0,0.0059,0.0,0.9941
+chickpea_nsw_liverpool_plains,0.0009,0.2703,0.0837,0.0,0.0,0.0,0.6451
+chickpea_nsw_moree,0.0,0.0652,0.1055,0.0,0.0,0.0,0.8293
+chickpea_nsw_narrabri,0.2539,0.2144,0.0081,0.0008,0.0,0.0,0.5229
+chickpea_qld_darling_downs,0.0021,0.4484,0.0267,0.0007,0.0,0.0,0.5221
+cotton_nsw_wee_waa,0.5113,0.0388,0.0066,0.0027,0.0,0.0,0.4407
+cotton_qld_emerald,0.3686,0.3185,0.0353,0.0003,0.0,0.0,0.2773
+lentil_sa_midnorth_blyth,0.0,0.0,0.0,0.0,0.2452,0.0,0.7548
+lentil_sa_yorke_maitland,0.0,0.0,0.0,0.0,0.1021,0.0,0.8979
+lentil_vic_wimmera_horsham,0.0,0.0,0.0,0.0,0.0874,0.0,0.9126
+lentil_vic_wimmera_nhill,0.0,0.0,0.0,0.0,0.006,0.0,0.994
+lupin_wa_mingenew,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+rice_nsw_coleambally,0.3808,0.086,0.0203,0.0002,0.0,0.0,0.5128
+rice_nsw_murrami,0.3601,0.0677,0.0095,0.0765,0.0,0.0,0.4863
+sugarcane_qld_bundaberg,0.0,0.0,0.0,0.0006,0.2491,0.6954,0.0548
+sugarcane_qld_burdekin,0.0,0.0,0.0,0.0,0.0695,0.7655,0.1651
