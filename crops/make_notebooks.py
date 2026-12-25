@@ -530,7 +530,7 @@ ax.set_xlabel('median senescence (days after 1 Apr 2026)'); ax.set_ylabel('media
 ax.set_title('Winter candidate clusters (bubble size = share of region)'); fig.savefig(f'{ck.OUT}/08_cluster_bubbles.png', bbox_inches='tight')"""),
     ("md", """**What labels would add.**
 - With labelled paddocks per pulse, a classifier trained on the notebook 06 features plus the full reflectance time series could be tested region by region.
-- The WorldCereal codes are fine-grained: `1105010010` chickpea, `1105020010` lentil, and others. If the ABARES polygons carry those codes, step 2 can be learned rather than assumed.
+- WorldCereal crop codes group all dry pulses under `1105*`, with individual pulses as separate codes. Their names are in the WorldCereal legend CSV, which is blocked from this session, so I have not checked which code is chickpea. If the ABARES polygons carry pulse-level codes, step 2 can be learned rather than assumed.
 - Until then, the pulse type is the regional prior in the table above."""),
     ("md", NO_LABELS), ("code", VALIDATE),
 ])

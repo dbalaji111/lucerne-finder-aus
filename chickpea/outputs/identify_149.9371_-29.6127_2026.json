@@ -1,0 +1,19 @@
+{
+  "lon": 149.93706,
+  "lat": -29.61266,
+  "year": 2026,
+  "tile": "55JGH",
+  "pixels": 177,
+  "scenes": 84,
+  "seconds": 19,
+  "chickpea_region": true,
+  "region": "nsw_north_west",
+  "winter_crop_share": 1.0,
+  "canola_like_share": 0.0,
+  "median_peak_ndvi": 0.754,
+  "median_lswi_at_peak": 0.274,
+  "median_greenup_day_after_1_apr": 150,
+  "median_score": 1.0,
+  "chickpea_candidate_share": 1.0,
+  "verdict": "chickpea-like (v0 rules)"
+}
